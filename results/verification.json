@@ -1,0 +1,70 @@
+{
+ "time": "2026-12-30 08:33 UTC",
+ "tests": [
+  {
+   "Section": "CSV",
+   "Check": "25 rows accepted and shuffled columns restored",
+   "Result": "Pass"
+  },
+  {
+   "Section": "CSV",
+   "Check": "11 malformed, unsafe or oversized inputs rejected",
+   "Result": "Pass"
+  },
+  {
+   "Section": "Single case",
+   "Check": "Both model scores reproduced on a known fraud",
+   "Result": "Pass"
+  },
+  {
+   "Section": "Single case",
+   "Check": "Modified amount, label suppression and reset",
+   "Result": "Pass"
+  },
+  {
+   "Section": "Batch",
+   "Check": "25 scores and expected losses match independent inference",
+   "Result": "Pass"
+  },
+  {
+   "Section": "History",
+   "Check": "Three test runs recorded and cleared",
+   "Result": "Pass"
+  },
+  {
+   "Section": "Comparison",
+   "Check": "Classifier switch and confusion matrices rendered",
+   "Result": "Pass"
+  },
+  {
+   "Section": "Queue",
+   "Check": "Five capacity policies match cumulative net value",
+   "Result": "Pass"
+  },
+  {
+   "Section": "Queue",
+   "Check": "Escalated review opens the same row in testing",
+   "Result": "Pass"
+  },
+  {
+   "Section": "Replay",
+   "Check": "Both pooled recalls and update count verified",
+   "Result": "Pass"
+  },
+  {
+   "Section": "Robustness",
+   "Check": "All five stress conditions and the disagreement filter",
+   "Result": "Pass"
+  },
+  {
+   "Section": "Audit",
+   "Check": "Six invariants and 100 rescored cases",
+   "Result": "Pass"
+  },
+  {
+   "Section": "Navigation",
+   "Check": "All eight pages opened without an exception",
+   "Result": "Pass"
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+Cell 1
+Archive: ['creditcard.csv']
+Rows, columns: (284807, 31) | frauds: 492
+
+Cell 2
+              rows  frauds
+train       170884     360
+validation   56961      57
+test         56962      75
+
+Cell 3
+Both baseline models fitted.
+
+Cell 4
+              model  threshold  average_precision  precision   recall       F1
+Logistic regression   0.111299           0.696434   0.675000 0.720000 0.696774
+      Random forest   0.417000           0.803927   0.901639 0.733333 0.808824
+Confusion matrices (rows=true, columns=predicted):
+LR | [[56861    26]
+ [   21    54]] | RF | [[56881     6]
+ [   20    55]]
+Training prevalence: 0.211%  |  Always predicting legitimate would score 99.789% accuracy and zero fraud recall.
+Exact duplicate training rows retained as separate events (no transaction IDs): 640
+Dots mark the validation-selected F1 thresholds. AP summarises ranking across thresholds.
+
+Cell 5
+scikit-learn 1.6.1 | test Brier score (lower is better)
+Raw LR 0.000656  •  calibrated LR 0.000669
+ capacity  cost  best_k  caught  false_alarms  missed_amount  expected_net  observed_net
+        0     0       0       0             0        7729.26          0.00          0.00
+      100     0     100      24            76        2556.81      29411.67       5172.45
+      100    10      37      17            20        2875.07      28709.92       4484.19
+      500     0     500      48           452        2401.58      29862.08       5327.68
+      500    10      37      17            20        2875.07      28709.92       4484.19
+Observed net assumes a reviewer could prevent every selected fraud. Labels are used only for evaluation.
+
+Cell 6
+ window  frauds  static_tp  adaptive_tp feature  max_mean_shift             trigger  retrained_after
+      1      14         14           14      V3           0.917               Shift             True
+      2      18         14           13      V3           0.597               Shift             True
+      3      21         14           14      V3           0.523               Shift             True
+      4      10          8            8      V3           0.537               Shift             True
+      5       4          1            1      V3           0.476                None            False
+      6       8          3            4      V3           0.548 Shift + Recall drop            False
+Static LR • 54/75 caught • 26 false alarms
+Adaptive LR • 54/75 caught • 22 false alarms
+
+Cell 7
+              repeats  lr_recall  defended_recall  success  success_after  lr_fp  defended_fp
+scenario                                                                                     
+Clean               1     0.7200           0.7467   0.0000         0.0000   26.0        375.0
+Directed            1     0.6533           0.7067   0.0926         0.0741   26.0        375.0
+Amount only        20     0.7200           0.7467   0.0000         0.0000   26.0        375.0
+V only             20     0.7173           0.7447   0.0056         0.0056   26.0        375.0
+Random joint       20     0.7167           0.7447   0.0056         0.0056   26.0        375.0
+Directed test • 54 initially caught, 5 lost before defence, 4 still lost after defence.
+418 disagreements for review. The union is a flag for inspection, not a fraud verdict.
+Class         Legitimate  Fraud
+source                         
+Anomaly only         349      4
+LR only               23     42
+
+Cell 8
+Runtime versions {'sklearn': '1.6.1', 'pandas': '2.2.3', 'numpy': '2.4.6', 'streamlit': '1.69.0'}
+56,962 label-free examples and four fitted estimators ready in the Colab runtime.
+
+Cell 9
+Overwriting /content/fraud_scoring.py
+
+Cell 10
+Overwriting /content/fraud_testing.py
+
+Cell 11
+Overwriting /content/fraud_design.py
+
+Cell 12
+Overwriting /content/fraud_views.py
+
+Cell 13
+Overwriting /content/fraud_app.py
+
+Cell 14
+PASS  CSV • 25 rows accepted and shuffled columns restored
+PASS  CSV • 11 malformed, unsafe or oversized inputs rejected
+PASS  Single case • Both model scores reproduced on a known fraud
+PASS  Single case • Modified amount, label suppression and reset
+PASS  Batch • 25 scores and expected losses match independent inference
+PASS  History • Three test runs recorded and cleared
+PASS  Comparison • Classifier switch and confusion matrices rendered
+Capacity   0 • cost      0.00 • best k   0 •  0 frauds •   0 false alarms
+Capacity 100 • cost     10.00 • best k  37 • 17 frauds •  20 false alarms
+Capacity 500 • cost      0.00 • best k 500 • 48 frauds • 452 false alarms
+Capacity 500 • cost 100,000.00 • best k   0 •  0 frauds •   0 false alarms
+Exact capacity and slider synchronised at 23 reviews.
+PASS  Queue • Five capacity policies match cumulative net value
+PASS  Queue • Escalated review opens the same row in testing
+PASS  Replay • Both pooled recalls and update count verified
+PASS  Robustness • All five stress conditions and the disagreement filter
+PASS  Audit • Six invariants and 100 rescored cases
+PASS  Navigation • All eight pages opened without an exception
+PASS • 13 test groups • 8 pages • zero Streamlit exceptions. Report published in Quality checks.
+
